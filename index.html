@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>UbuShop | Технологии нового поколения</title>
+    <title>Ubuway | Технологии нового поколения</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&family=Orbitron:wght@400;600;700;800&display=swap" rel="stylesheet">
     <style>
@@ -14,17 +14,17 @@
         }
         
         :root {
-            --primary-color: #ff1b7b;
-            --secondary-color: #00d9ff;
-            --accent-color: #ff9900;
-            --dark-bg: #0a0a14;
-            --darker-bg: #05050a;
-            --card-bg: #151521;
+            --primary-color: #0066ff;
+            --secondary-color: #00ccff;
+            --accent-color: #0099ff;
+            --dark-bg: #0a0a1a;
+            --darker-bg: #050510;
+            --card-bg: #15152a;
             --text-color: #f0f0ff;
-            --text-muted: #a0a0c0;
-            --border-color: #2a2a3a;
-            --glow-primary: 0 0 20px rgba(255, 27, 123, 0.5);
-            --glow-secondary: 0 0 20px rgba(0, 217, 255, 0.5);
+            --text-muted: #a0a0d0;
+            --border-color: #2a2a4a;
+            --glow-primary: 0 0 20px rgba(0, 102, 255, 0.5);
+            --glow-secondary: 0 0 20px rgba(0, 204, 255, 0.5);
             --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
             --gradient: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
         }
@@ -37,8 +37,8 @@
             min-height: 100vh;
             overflow-x: hidden;
             background-image: 
-                radial-gradient(circle at 10% 20%, rgba(255, 27, 123, 0.08) 0%, transparent 25%),
-                radial-gradient(circle at 90% 80%, rgba(0, 217, 255, 0.08) 0%, transparent 25%);
+                radial-gradient(circle at 10% 20%, rgba(0, 102, 255, 0.08) 0%, transparent 25%),
+                radial-gradient(circle at 90% 80%, rgba(0, 204, 255, 0.08) 0%, transparent 25%);
         }
         
         h1, h2, h3, h4 {
@@ -58,7 +58,7 @@
             top: 0;
             width: 100%;
             z-index: 1000;
-            background: rgba(10, 10, 20, 0.95);
+            background: rgba(10, 10, 26, 0.95);
             backdrop-filter: blur(15px);
             border-bottom: 1px solid var(--border-color);
             padding: 15px 0;
@@ -125,12 +125,12 @@
             left: -100%;
             width: 100%;
             height: 100%;
-            background: linear-gradient(90deg, transparent, rgba(255, 27, 123, 0.2), transparent);
+            background: linear-gradient(90deg, transparent, rgba(0, 102, 255, 0.2), transparent);
             transition: var(--transition);
         }
         
         nav a:hover {
-            background: rgba(255, 27, 123, 0.1);
+            background: rgba(0, 102, 255, 0.1);
             color: var(--primary-color);
         }
         
@@ -152,8 +152,8 @@
             width: 100%;
             height: 100%;
             background: 
-                radial-gradient(circle at 20% 30%, rgba(255, 27, 123, 0.15) 0%, transparent 40%),
-                radial-gradient(circle at 80% 70%, rgba(0, 217, 255, 0.15) 0%, transparent 40%);
+                radial-gradient(circle at 20% 30%, rgba(0, 102, 255, 0.15) 0%, transparent 40%),
+                radial-gradient(circle at 80% 70%, rgba(0, 204, 255, 0.15) 0%, transparent 40%);
             z-index: -1;
         }
         
@@ -201,7 +201,7 @@
             cursor: pointer;
             position: relative;
             overflow: hidden;
-            box-shadow: 0 10px 30px rgba(255, 27, 123, 0.3);
+            box-shadow: 0 10px 30px rgba(0, 102, 255, 0.3);
         }
         
         .cta-button::before {
@@ -217,7 +217,7 @@
         
         .cta-button:hover {
             transform: translateY(-5px);
-            box-shadow: 0 15px 40px rgba(255, 27, 123, 0.4);
+            box-shadow: 0 15px 40px rgba(0, 102, 255, 0.4);
         }
         
         .cta-button:hover::before {
@@ -227,7 +227,7 @@
         /* Mission Section */
         .mission {
             padding: 100px 0;
-            background: linear-gradient(to bottom, transparent, rgba(10, 10, 20, 0.7));
+            background: linear-gradient(to bottom, transparent, rgba(10, 10, 26, 0.7));
         }
         
         .section-title {
@@ -269,7 +269,7 @@
         .stat-item {
             text-align: center;
             padding: 30px 20px;
-            background: rgba(21, 21, 33, 0.8);
+            background: rgba(21, 21, 42, 0.8);
             border-radius: 15px;
             border: 1px solid var(--border-color);
             transition: var(--transition);
@@ -319,7 +319,7 @@
         }
         
         .product-card {
-            background: linear-gradient(145deg, #161624, #1a1a2e);
+            background: linear-gradient(145deg, #16162a, #1a1a35);
             border-radius: 20px;
             padding: 40px 30px;
             border: 1px solid var(--border-color);
@@ -355,7 +355,7 @@
             font-size: 3.2rem;
             color: var(--primary-color);
             margin-bottom: 25px;
-            filter: drop-shadow(0 0 10px rgba(255, 27, 123, 0.3));
+            filter: drop-shadow(0 0 10px rgba(0, 102, 255, 0.3));
         }
         
         .product-card h3 {
@@ -374,12 +374,12 @@
             margin-top: 25px;
             padding: 10px 20px;
             border-radius: 8px;
-            background: rgba(0, 217, 255, 0.1);
+            background: rgba(0, 204, 255, 0.1);
             transition: var(--transition);
         }
         
         .product-link:hover {
-            background: rgba(0, 217, 255, 0.2);
+            background: rgba(0, 204, 255, 0.2);
             gap: 15px;
             color: var(--text-color);
         }
@@ -400,7 +400,7 @@
         .audience-card {
             text-align: center;
             padding: 40px 25px;
-            background: linear-gradient(145deg, #151521, #1a1a2e);
+            background: linear-gradient(145deg, #15152a, #1a1a35);
             border-radius: 15px;
             border: 1px solid var(--border-color);
             transition: var(--transition);
@@ -433,7 +433,7 @@
             font-size: 2.8rem;
             color: var(--accent-color);
             margin-bottom: 20px;
-            filter: drop-shadow(0 0 10px rgba(255, 153, 0, 0.3));
+            filter: drop-shadow(0 0 10px rgba(0, 153, 255, 0.3));
         }
         
         /* Contact Section */
@@ -447,7 +447,7 @@
             max-width: 600px;
             margin: 0 auto;
             padding: 50px;
-            background: linear-gradient(145deg, #161624, #1a1a2e);
+            background: linear-gradient(145deg, #16162a, #1a1a35);
             border-radius: 20px;
             border: 1px solid var(--border-color);
             box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
@@ -464,7 +464,7 @@
             height: 200%;
             background: conic-gradient(
                 transparent,
-                rgba(255, 27, 123, 0.1),
+                rgba(0, 102, 255, 0.1),
                 transparent 30%
             );
             animation: rotate 4s linear infinite;
@@ -480,7 +480,7 @@
             display: inline-flex;
             align-items: center;
             gap: 15px;
-            background: linear-gradient(135deg, #0088cc, #00d9ff);
+            background: linear-gradient(135deg, #0088cc, #00ccff);
             color: white;
             padding: 20px 40px;
             border-radius: 12px;
@@ -624,7 +624,7 @@
         <div class="container header-container">
             <a href="#" class="logo">
                 <i class="fas fa-infinity logo-icon"></i>
-                <span class="logo-text">UbuShop</span>
+                <span class="logo-text">Ubuway</span>
             </a>
             
             <nav>
@@ -732,15 +732,15 @@
                 
                 <div class="product-card">
                     <div class="product-icon float">
-                        <i class="fas fa-search"></i>
+                        <i class="fas fa-globe"></i>
                     </div>
-                    <h3>KernelBrowser</h3>
+                    <h3>Kernel Browser</h3>
                     <p style="color: var(--text-muted); margin-bottom: 20px; line-height: 1.8;">
-                        Интеллектуальный браузер нового поколения с расширенной персонализацией, 
-                        встроенной защитой и удобным интерфейсом для быстрого поиска.
+                        Легкий и быстрый веб-браузер с открытым исходным кодом, созданный на базе ядра Linux. 
+                        Оптимизирован для производительности и приватности.
                     </p>
                     <a href="https://ubuway.github.io/KernelBrowser/" target="_blank" class="product-link">
-                        <span>Открыть KernelBrowser</span>
+                        <span>Посетить сайт</span>
                         <i class="fas fa-external-link-alt"></i>
                     </a>
                 </div>
@@ -801,9 +801,9 @@
                 <p style="color: var(--text-muted); margin-bottom: 30px; font-size: 1rem;">
                     Мы открыты для сотрудничества и новых идей
                 </p>
-                <a href="https://t.me/Ubuway" target="_blank" class="telegram-link">
+                <a href="https://t.me/UbuwayBot" target="_blank" class="telegram-link">
                     <i class="fab fa-telegram"></i>
-                    <span>@Ubuway в Telegram</span>
+                    <span>@UbuwayBot в Telegram</span>
                 </a>
                 <div style="margin-top: 30px; color: var(--text-muted); font-size: 0.9rem;">
                     Ответим в течение 24 часов
@@ -816,14 +816,14 @@
     <footer>
         <div class="container">
             <div class="footer-content">
-                <div class="footer-logo">UbuShop</div>
+                <div class="footer-logo">Ubuway</div>
                 <div style="color: var(--text-muted); max-width: 400px; text-align: center;">
                     Технологии нового поколения для всех. Создаём будущее, доступное сегодня.
                 </div>
             </div>
             
             <div class="copyright">
-                © 2023 UbuShop Technologies. Все технологии создаются с заботой о пользователях.
+                © 2023 Ubuway Technologies. Все технологии создаются с заботой о пользователях.
             </div>
         </div>
     </footer>
@@ -869,7 +869,7 @@
             const currentScroll = window.pageYOffset;
             
             if(currentScroll > 100) {
-                header.style.backgroundColor = 'rgba(5, 5, 10, 0.98)';
+                header.style.backgroundColor = 'rgba(5, 5, 16, 0.98)';
                 header.style.boxShadow = '0 5px 30px rgba(0, 0, 0, 0.3)';
                 
                 if(currentScroll > lastScroll && currentScroll > 200) {
@@ -878,7 +878,7 @@
                     header.style.transform = 'translateY(0)';
                 }
             } else {
-                header.style.backgroundColor = 'rgba(10, 10, 20, 0.95)';
+                header.style.backgroundColor = 'rgba(10, 10, 26, 0.95)';
                 header.style.boxShadow = 'none';
                 header.style.transform = 'translateY(0)';
             }
