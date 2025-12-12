@@ -1,0 +1,911 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UbuShop | Технологии нового поколения</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&family=Orbitron:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        :root {
+            --primary-color: #ff1b7b;
+            --secondary-color: #00d9ff;
+            --accent-color: #ff9900;
+            --dark-bg: #0a0a14;
+            --darker-bg: #05050a;
+            --card-bg: #151521;
+            --text-color: #f0f0ff;
+            --text-muted: #a0a0c0;
+            --border-color: #2a2a3a;
+            --glow-primary: 0 0 20px rgba(255, 27, 123, 0.5);
+            --glow-secondary: 0 0 20px rgba(0, 217, 255, 0.5);
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            --gradient: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+        }
+        
+        body {
+            font-family: 'Roboto', sans-serif;
+            background-color: var(--dark-bg);
+            color: var(--text-color);
+            line-height: 1.6;
+            min-height: 100vh;
+            overflow-x: hidden;
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(255, 27, 123, 0.08) 0%, transparent 25%),
+                radial-gradient(circle at 90% 80%, rgba(0, 217, 255, 0.08) 0%, transparent 25%);
+        }
+        
+        h1, h2, h3, h4 {
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 700;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            background: rgba(10, 10, 20, 0.95);
+            backdrop-filter: blur(15px);
+            border-bottom: 1px solid var(--border-color);
+            padding: 15px 0;
+            transition: var(--transition);
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+        }
+        
+        .logo-icon {
+            color: var(--primary-color);
+            font-size: 2rem;
+            filter: drop-shadow(var(--glow-primary));
+            transition: var(--transition);
+        }
+        
+        .logo-text {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.8rem;
+            font-weight: 800;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            letter-spacing: 1px;
+        }
+        
+        .logo:hover .logo-icon {
+            transform: rotate(15deg) scale(1.1);
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+        
+        nav a {
+            color: var(--text-color);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 1.1rem;
+            padding: 8px 16px;
+            border-radius: 8px;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        nav a::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 27, 123, 0.2), transparent);
+            transition: var(--transition);
+        }
+        
+        nav a:hover {
+            background: rgba(255, 27, 123, 0.1);
+            color: var(--primary-color);
+        }
+        
+        nav a:hover::before {
+            left: 100%;
+        }
+        
+        /* Hero Section */
+        .hero {
+            padding: 180px 0 120px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 20% 30%, rgba(255, 27, 123, 0.15) 0%, transparent 40%),
+                radial-gradient(circle at 80% 70%, rgba(0, 217, 255, 0.15) 0%, transparent 40%);
+            z-index: -1;
+        }
+        
+        .hero-content {
+            max-width: 800px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .hero h1 {
+            font-size: 3.8rem;
+            margin-bottom: 25px;
+            line-height: 1.2;
+            text-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+        
+        .hero-gradient {
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            display: block;
+        }
+        
+        .hero p {
+            font-size: 1.3rem;
+            color: var(--text-muted);
+            margin-bottom: 40px;
+            max-width: 600px;
+        }
+        
+        .cta-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            background: var(--gradient);
+            color: white;
+            padding: 18px 36px;
+            border-radius: 12px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.2rem;
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(255, 27, 123, 0.3);
+        }
+        
+        .cta-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: 0.5s;
+        }
+        
+        .cta-button:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(255, 27, 123, 0.4);
+        }
+        
+        .cta-button:hover::before {
+            left: 100%;
+        }
+        
+        /* Mission Section */
+        .mission {
+            padding: 100px 0;
+            background: linear-gradient(to bottom, transparent, rgba(10, 10, 20, 0.7));
+        }
+        
+        .section-title {
+            text-align: center;
+            font-size: 2.8rem;
+            margin-bottom: 70px;
+            position: relative;
+        }
+        
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 100px;
+            height: 4px;
+            background: var(--gradient);
+            margin: 20px auto;
+            border-radius: 2px;
+        }
+        
+        .mission-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+        
+        .mission-text h3 {
+            font-size: 2.2rem;
+            margin-bottom: 25px;
+            color: var(--secondary-color);
+        }
+        
+        .mission-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+        
+        .stat-item {
+            text-align: center;
+            padding: 30px 20px;
+            background: rgba(21, 21, 33, 0.8);
+            border-radius: 15px;
+            border: 1px solid var(--border-color);
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .stat-item:hover {
+            border-color: var(--primary-color);
+            transform: translateY(-5px);
+        }
+        
+        .stat-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: var(--gradient);
+        }
+        
+        .stat-number {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2.8rem;
+            font-weight: 800;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 10px;
+        }
+        
+        /* Products Section */
+        .products {
+            padding: 100px 0;
+            background: var(--card-bg);
+            border-top: 1px solid var(--border-color);
+            border-bottom: 1px solid var(--border-color);
+        }
+        
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 35px;
+            margin-top: 50px;
+        }
+        
+        .product-card {
+            background: linear-gradient(145deg, #161624, #1a1a2e);
+            border-radius: 20px;
+            padding: 40px 30px;
+            border: 1px solid var(--border-color);
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .product-card::before {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            background: var(--gradient);
+            border-radius: 22px;
+            z-index: -1;
+            opacity: 0;
+            transition: var(--transition);
+        }
+        
+        .product-card:hover::before {
+            opacity: 1;
+        }
+        
+        .product-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+        }
+        
+        .product-icon {
+            font-size: 3.2rem;
+            color: var(--primary-color);
+            margin-bottom: 25px;
+            filter: drop-shadow(0 0 10px rgba(255, 27, 123, 0.3));
+        }
+        
+        .product-card h3 {
+            font-size: 1.9rem;
+            margin-bottom: 20px;
+            color: var(--text-color);
+        }
+        
+        .product-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--secondary-color);
+            text-decoration: none;
+            font-weight: 600;
+            margin-top: 25px;
+            padding: 10px 20px;
+            border-radius: 8px;
+            background: rgba(0, 217, 255, 0.1);
+            transition: var(--transition);
+        }
+        
+        .product-link:hover {
+            background: rgba(0, 217, 255, 0.2);
+            gap: 15px;
+            color: var(--text-color);
+        }
+        
+        /* Audience Section */
+        .audience {
+            padding: 100px 0;
+            background: var(--dark-bg);
+        }
+        
+        .audience-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+        
+        .audience-card {
+            text-align: center;
+            padding: 40px 25px;
+            background: linear-gradient(145deg, #151521, #1a1a2e);
+            border-radius: 15px;
+            border: 1px solid var(--border-color);
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .audience-card:hover {
+            border-color: var(--accent-color);
+            transform: translateY(-8px);
+        }
+        
+        .audience-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: var(--gradient);
+            transform: scaleX(0);
+            transition: var(--transition);
+        }
+        
+        .audience-card:hover::before {
+            transform: scaleX(1);
+        }
+        
+        .audience-icon {
+            font-size: 2.8rem;
+            color: var(--accent-color);
+            margin-bottom: 20px;
+            filter: drop-shadow(0 0 10px rgba(255, 153, 0, 0.3));
+        }
+        
+        /* Contact Section */
+        .contact {
+            padding: 100px 0;
+            background: linear-gradient(to bottom, var(--dark-bg), var(--darker-bg));
+            text-align: center;
+        }
+        
+        .contact-card {
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 50px;
+            background: linear-gradient(145deg, #161624, #1a1a2e);
+            border-radius: 20px;
+            border: 1px solid var(--border-color);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .contact-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: conic-gradient(
+                transparent,
+                rgba(255, 27, 123, 0.1),
+                transparent 30%
+            );
+            animation: rotate 4s linear infinite;
+        }
+        
+        @keyframes rotate {
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+        
+        .telegram-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 15px;
+            background: linear-gradient(135deg, #0088cc, #00d9ff);
+            color: white;
+            padding: 20px 40px;
+            border-radius: 12px;
+            text-decoration: none;
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-top: 30px;
+            transition: var(--transition);
+            position: relative;
+            z-index: 2;
+        }
+        
+        .telegram-link:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0, 136, 204, 0.4);
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--darker-bg);
+            padding: 60px 0 30px;
+            border-top: 1px solid var(--border-color);
+        }
+        
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+            gap: 30px;
+        }
+        
+        .footer-logo {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2rem;
+            font-weight: 800;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        
+        .copyright {
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        /* Responsive */
+        @media (max-width: 992px) {
+            .mission-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            
+            .hero h1 {
+                font-size: 3rem;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+                gap: 20px;
+            }
+            
+            nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 15px;
+            }
+            
+            .hero {
+                padding: 200px 0 80px;
+                text-align: center;
+            }
+            
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .section-title {
+                font-size: 2.2rem;
+            }
+            
+            .products-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .mission-stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .footer-content {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+        
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 12px;
+        }
+        
+        ::-webkit-scrollbar-track {
+            background: var(--darker-bg);
+        }
+        
+        ::-webkit-scrollbar-thumb {
+            background: var(--gradient);
+            border-radius: 6px;
+            border: 3px solid var(--darker-bg);
+        }
+        
+        /* Animations */
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+        
+        .float {
+            animation: float 4s ease-in-out infinite;
+        }
+        
+        @keyframes glow {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+        
+        .glow {
+            animation: glow 2s ease-in-out infinite;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <a href="#" class="logo">
+                <i class="fas fa-infinity logo-icon"></i>
+                <span class="logo-text">UbuShop</span>
+            </a>
+            
+            <nav>
+                <ul>
+                    <li><a href="#home">Главная</a></li>
+                    <li><a href="#mission">Миссия</a></li>
+                    <li><a href="#products">Продукты</a></li>
+                    <li><a href="#audience">Аудитория</a></li>
+                    <li><a href="#contact">Контакты</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-bg"></div>
+        <div class="container">
+            <div class="hero-content">
+                <h1>
+                    <span class="hero-gradient">ИННОВАЦИОННЫЕ РЕШЕНИЯ</span>
+                    ДЛЯ ЦИФРОВОЙ ЭПОХИ
+                </h1>
+                <p>
+                    Технологии нового поколения для каждого. От продвинутых дистрибутивов Linux 
+                    до интеллектуальных Telegram-ботов — мы создаём будущее доступным.
+                </p>
+                <a href="#products" class="cta-button">
+                    <span>Исследовать продукты</span>
+                    <i class="fas fa-rocket"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Mission Section -->
+    <section id="mission" class="mission">
+        <div class="container">
+            <h2 class="section-title">НАША ФИЛОСОФИЯ</h2>
+            <div class="mission-content">
+                <div class="mission-text">
+                    <h3>Доступные технологии для всех</h3>
+                    <p style="font-size: 1.2rem; color: var(--text-muted); margin-bottom: 30px;">
+                        Мы разрушаем барьеры между сложными технологиями и обычными пользователями. 
+                        Наша цель — создавать интуитивно понятные, мощные решения, которые 
+                        экономят время и открывают новые возможности.
+                    </p>
+                    <p style="font-size: 1.1rem; color: var(--text-muted);">
+                        От игровых систем до бизнес-инструментов — мы адаптируем технологии 
+                        под потребности каждого пользователя.
+                    </p>
+                </div>
+                <div class="mission-stats">
+                    <div class="stat-item">
+                        <div class="stat-number glow">3+</div>
+                        <div>Направления разработки</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number glow">0₽</div>
+                        <div>Бесплатные продукты</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number glow">∞</div>
+                        <div>Потенциал роста</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section id="products" class="products">
+        <div class="container">
+            <h2 class="section-title">НАШИ ТЕХНОЛОГИИ</h2>
+            <div class="products-grid">
+                <div class="product-card">
+                    <div class="product-icon float">
+                        <i class="fas fa-robot"></i>
+                    </div>
+                    <h3>UbuShop Bot</h3>
+                    <p style="color: var(--text-muted); margin-bottom: 20px; line-height: 1.8;">
+                        Telegram-платформа нового поколения для проведения аукционов и продаж 
+                        без комиссий. Создавайте виртуальные магазины за несколько минут.
+                    </p>
+                    <a href="https://t.me/UbuShopBot" target="_blank" class="product-link">
+                        <span>Открыть в Telegram</span>
+                        <i class="fas fa-external-link-alt"></i>
+                    </a>
+                </div>
+                
+                <div class="product-card">
+                    <div class="product-icon float">
+                        <i class="fab fa-linux"></i>
+                    </div>
+                    <h3>Оптимизированные ОС</h3>
+                    <p style="color: var(--text-muted); margin-bottom: 20px; line-height: 1.8;">
+                        Дистрибутивы Linux для различных задач: игровые платформы, 
+                        рабочие станции для разработчиков, медиа-центры и безопасные системы.
+                    </p>
+                    <div class="product-link">
+                        <span>Скоро доступно</span>
+                        <i class="fas fa-clock"></i>
+                    </div>
+                </div>
+                
+                <div class="product-card">
+                    <div class="product-icon float">
+                        <i class="fas fa-search"></i>
+                    </div>
+                    <h3>KernelBrowser</h3>
+                    <p style="color: var(--text-muted); margin-bottom: 20px; line-height: 1.8;">
+                        Интеллектуальный браузер нового поколения с расширенной персонализацией, 
+                        встроенной защитой и удобным интерфейсом для быстрого поиска.
+                    </p>
+                    <a href="https://ubuway.github.io/KernelBrowser/" target="_blank" class="product-link">
+                        <span>Открыть KernelBrowser</span>
+                        <i class="fas fa-external-link-alt"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Audience Section -->
+    <section id="audience" class="audience">
+        <div class="container">
+            <h2 class="section-title">ДЛЯ ВАС МЫ СОЗДАЁМ</h2>
+            <div class="audience-grid">
+                <div class="audience-card">
+                    <div class="audience-icon">
+                        <i class="fas fa-gamepad"></i>
+                    </div>
+                    <h3>Геймеры</h3>
+                    <p style="color: var(--text-muted);">Оптимизированные системы для игр</p>
+                </div>
+                
+                <div class="audience-card">
+                    <div class="audience-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h3>Предприниматели</h3>
+                    <p style="color: var(--text-muted);">Инструменты для бизнеса и продаж</p>
+                </div>
+                
+                <div class="audience-card">
+                    <div class="audience-icon">
+                        <i class="fas fa-code"></i>
+                    </div>
+                    <h3>Разработчики</h3>
+                    <p style="color: var(--text-muted);">Мощные среды разработки</p>
+                </div>
+                
+                <div class="audience-card">
+                    <div class="audience-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <h3>Все пользователи</h3>
+                    <p style="color: var(--text-muted);">Доступные и удобные решения</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact">
+        <div class="container">
+            <div class="contact-card">
+                <h3 style="font-size: 2.2rem; margin-bottom: 15px; color: var(--secondary-color);">
+                    СВЯЖИТЕСЬ С НАМИ
+                </h3>
+                <p style="color: var(--text-muted); margin-bottom: 20px; font-size: 1.1rem;">
+                    Есть вопросы или предложения? Напишите нам в Telegram!
+                </p>
+                <p style="color: var(--text-muted); margin-bottom: 30px; font-size: 1rem;">
+                    Мы открыты для сотрудничества и новых идей
+                </p>
+                <a href="https://t.me/Ubuway" target="_blank" class="telegram-link">
+                    <i class="fab fa-telegram"></i>
+                    <span>@Ubuway в Telegram</span>
+                </a>
+                <div style="margin-top: 30px; color: var(--text-muted); font-size: 0.9rem;">
+                    Ответим в течение 24 часов
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">UbuShop</div>
+                <div style="color: var(--text-muted); max-width: 400px; text-align: center;">
+                    Технологии нового поколения для всех. Создаём будущее, доступное сегодня.
+                </div>
+            </div>
+            
+            <div class="copyright">
+                © 2023 UbuShop Technologies. Все технологии создаются с заботой о пользователях.
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Плавная прокрутка
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                if(targetId !== '#') {
+                    const targetElement = document.querySelector(targetId);
+                    if(targetElement) {
+                        window.scrollTo({
+                            top: targetElement.offsetTop - 80,
+                            behavior: 'smooth'
+                        });
+                    }
+                }
+            });
+        });
+
+        // Анимация при загрузке
+        document.addEventListener('DOMContentLoaded', function() {
+            // Анимируем элементы с задержкой
+            const animatedElements = document.querySelectorAll('.product-card, .audience-card, .stat-item');
+            animatedElements.forEach((el, index) => {
+                el.style.opacity = '0';
+                el.style.transform = 'translateY(30px)';
+                
+                setTimeout(() => {
+                    el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+                    el.style.opacity = '1';
+                    el.style.transform = 'translateY(0)';
+                }, 200 + (index * 150));
+            });
+        });
+
+        // Эффект при скролле для header
+        let lastScroll = 0;
+        window.addEventListener('scroll', function() {
+            const header = document.querySelector('header');
+            const currentScroll = window.pageYOffset;
+            
+            if(currentScroll > 100) {
+                header.style.backgroundColor = 'rgba(5, 5, 10, 0.98)';
+                header.style.boxShadow = '0 5px 30px rgba(0, 0, 0, 0.3)';
+                
+                if(currentScroll > lastScroll && currentScroll > 200) {
+                    header.style.transform = 'translateY(-100%)';
+                } else {
+                    header.style.transform = 'translateY(0)';
+                }
+            } else {
+                header.style.backgroundColor = 'rgba(10, 10, 20, 0.95)';
+                header.style.boxShadow = 'none';
+                header.style.transform = 'translateY(0)';
+            }
+            
+            lastScroll = currentScroll;
+        });
+
+        // Эффект параллакса для hero секции
+        window.addEventListener('scroll', function() {
+            const scrolled = window.pageYOffset;
+            const heroBg = document.querySelector('.hero-bg');
+            if(heroBg) {
+                heroBg.style.transform = `translateY(${scrolled * 0.5}px)`;
+            }
+        });
+
+        // Эффект при наведении на кнопки
+        const buttons = document.querySelectorAll('.cta-button, .telegram-link');
+        buttons.forEach(button => {
+            button.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateY(-5px) scale(1.05)';
+            });
+            
+            button.addEventListener('mouseleave', function() {
+                this.style.transform = 'translateY(0) scale(1)';
+            });
+        });
+    </script>
+</body>
+</html>
